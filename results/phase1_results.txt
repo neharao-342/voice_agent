@@ -1,0 +1,28 @@
+# Phase 1 – Audio/Video Ingestion and Voice Activity Detection
+
+## VAD Evaluation
+- Speech turns detected: 48/48
+- Precision: 0.986
+- Recall: 0.982
+- F1 score: 0.984
+- False turns: 0
+- Splits: 0
+- Median speech-start delay: 94 ms
+- Median speech-end delay: 288 ms
+- 95th percentile speech-end delay: 347 ms
+- Processing time: 0.091 ms/frame
+
+## Concurrent WebSocket Testing
+- Simultaneous clients: 3
+- Audio frames sent per client: 860
+- Video frames sent per client: 138
+- Speech turns detected per client: 8
+- Audio frames dropped: 0
+- Server remained operational during malformed-message testing.
+
+## Reconnection Testing
+- Abrupt disconnect/reconnect cycles: 10
+- Successful cycles: 10
+
+## Conclusion
+The Phase 1 implementation successfully demonstrated browser-based audio/video ingestion, WebSocket communication, Silero-based voice activity detection, concurrent client handling, malformed-message handling, and reconnection recovery under the tested conditions.
