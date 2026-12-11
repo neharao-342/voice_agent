@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realtime Multimodal Voice Agent</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Realtime Multimodal Voice Agent</h1>
+    <div class="conn"><span id="connDot" class="dot off"></span><span id="connText">disconnected</span></div>
+  </header>
+
+  <main>
+    <section class="left">
+      <video id="preview" autoplay playsinline muted></video>
+      <div class="controls">
+        <button id="startBtn">Start mic + camera</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+
+      <div class="vad">
+        <div class="vad-row">
+          <span id="speakBadge" class="badge">silent</span>
+          <span class="label">speech probability</span>
+        </div>
+        <div class="meter"><div id="vadBar"></div><div id="vadThresh"></div></div>
+      </div>
+    </section>
+
+    <section class="right">
+      <h2>Transport</h2>
+      <table class="stats">
+        <tr><td>Round-trip time</td><td id="sRtt">–</td></tr>
+        <tr><td>Audio frames/s (server)</td><td id="sAfps">–</td></tr>
+        <tr><td>Audio kbps</td><td id="sAkbps">–</td></tr>
+        <tr><td>Video fps (server)</td><td id="sVfps">–</td></tr>
+        <tr><td>Video kbps</td><td id="sVkbps">–</td></tr>
+        <tr><td>Dropped (audio / video / client-skipped)</td><td id="sDrop">–</td></tr>
+        <tr><td>VAD inference mean / max</td><td id="sVad">–</td></tr>
+        <tr><td>Reconnects</td><td id="sRecon">0</td></tr>
+      </table>
+
+      <h2>Events</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
